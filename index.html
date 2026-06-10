@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joshua Generation Worldwide Ministries, Inc.</title>
+  <meta name="description" content="Joshua Generation Worldwide Ministries, Inc. — A church built on faith, community, and the glory of God." />
+
+  <!-- Google Fonts: Inter (body) + Cormorant Garamond (scripture/display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 for social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* =============================================
+       DESIGN TOKENS
+       ============================================= */
+    :root {
+      --royal-blue: #1a2a6c;
+      --royal-blue-dark: #111b4a;
+      --royal-blue-mid: #243580;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --gold-dark: #a07e30;
+      --white: #ffffff;
+      --off-white: #f7f6f2;
+      --body-text: #2c2c2c;
+      --muted: #5a5a6a;
+      --border: #e0ddd5;
+      --section-alt: #f0eff9;
+      --font-body: 'Inter', sans-serif;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --nav-height: 72px;
+      --max-w: 1140px;
+      --radius: 8px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 12px rgba(26,42,108,0.08);
+      --shadow-md: 0 6px 32px rgba(26,42,108,0.14);
+      --transition: 0.25s ease;
+    }
+
+    /* =============================================
+       RESET & BASE
+       ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      color: var(--body-text);
+      background: var(--white);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* Skip to content for accessibility */
+    .skip-link {
+      position: absolute; top: -100px; left: 1rem;
+      background: var(--gold); color: var(--royal-blue-dark);
+      padding: 0.5rem 1rem; border-radius: var(--radius);
+      font-weight: 600; z-index: 9999;
+      transition: top var(--transition);
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* =============================================
+       UTILITY CLASSES
+       ============================================= */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; }
+    .section { padding: 5rem 0; }
+    .section--alt { background: var(--off-white); }
+    .section--blue { background: var(--royal-blue); color: var(--white); }
+    .section--dark { background: var(--royal-blue-dark); color: var(--white); }
+
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .section--blue .section-label,
+    .section--dark .section-label { color: var(--gold-light); }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--royal-blue-dark);
+      margin-bottom: 1rem;
+    }
+    .section--blue .section-title,
+    .section--dark .section-title { color: var(--white); }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 2.5rem;
+    }
+    .section--blue .section-subtitle,
+    .section--dark .section-subtitle { color: rgba(255,255,255,0.75); }
+
+    .text-center { text-align: center; }
+    .text-center .section-subtitle { margin-left: auto; margin-right: auto; }
+
+    .gold-divider {
+      width: 56px; height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 1rem 0 1.75rem;
+    }
+    .text-center .gold-divider { margin-left: auto; margin-right: auto; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: var(--radius);
+      font-size: 0.9rem; font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: all var(--transition);
+    }
+    .btn--gold {
+      background: var(--gold); color: var(--royal-blue-dark);
+    }
+    .btn--gold:hover { background: var(--gold-dark); color: var(--white); transform: translateY(-1px); }
+    .btn--outline {
+      border: 2px solid var(--white); color: var(--white);
+    }
+    .btn--outline:hover { background: var(--white); color: var(--royal-blue); }
+    .btn--blue {
+      background: var(--royal-blue); color: var(--white);
+    }
+    .btn--blue:hover { background: var(--royal-blue-dark); transform: translateY(-1px); }
+
+    /* =============================================
+       NAVIGATION
+       ============================================= */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--royal-blue-dark);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+      height: var(--nav-height);
+      display: flex; align-items: center;
+      transition: background var(--transition);
+    }
+
+    .nav-inner {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Logo */
+    .nav-brand {
+      display: flex; align-items: center; gap: 0.85rem;
+      text-decoration: none;
+    }
+    .nav-logo {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      /* Fallback if logo image is missing */
+      background: var(--royal-blue-mid);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .nav-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .nav-logo-fallback {
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-weight: 600;
+      color: var(--gold);
+      text-align: center;
+      line-height: 1;
+    }
+    .nav-brand-text { line-height: 1.2; }
+    .nav-brand-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--white);
+    }
+    .nav-brand-tagline {
+      font-size: 0.65rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    /* Desktop Nav */
+    .nav-links {
+      display: flex; align-items: center; gap: 0.25rem;
+    }
+    .nav-item { position: relative; }
+
+    .nav-link {
+      display: flex; align-items: center; gap: 0.3rem;
+      padding: 0.5rem 0.85rem;
+      color: rgba(255,255,255,0.88);
+      font-size: 0.875rem; font-weight: 500;
+      border-radius: 6px;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--gold-light);
+      background: rgba(255,255,255,0.08);
+    }
+    .nav-link .chevron {
+      font-size: 0.65rem;
+      transition: transform var(--transition);
+    }
+    .nav-item:hover .chevron { transform: rotate(180deg); }
+
+    /* Dropdown */
+    .dropdown {
+      position: absolute; top: calc(100% + 6px); left: 0;
+      background: var(--royal-blue-dark);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: var(--radius);
+      min-width: 220px;
+      box-shadow: var(--shadow-md);
+      opacity: 0; visibility: hidden;
+      transform: translateY(-8px);
+      transition: all var(--transition);
+      z-index: 100;
+    }
+    .nav-item:hover .dropdown,
+    .nav-item:focus-within .dropdown {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+    .dropdown a {
+      display: block;
+      padding: 0.6rem 1.25rem;
+      color: rgba(255,255,255,0.82);
+      font-size: 0.85rem;
+      transition: all var(--transition);
+    }
+    .dropdown a:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+    .dropdown a:last-child  { border-radius: 0 0 var(--radius) var(--radius); }
+    .dropdown a:hover {
+      background: rgba(201,168,76,0.15);
+      color: var(--gold-light);
+      padding-left: 1.6rem;
+    }
+
+    /* Hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column; justify-content: center; align-items: center;
+      gap: 5px; width: 40px; height: 40px;
+      border-radius: 6px;
+      transition: background var(--transition);
+    }
+    .nav-toggle:hover { background: rgba(255,255,255,0.1); }
+    .nav-toggle span {
+      display: block; width: 22px; height: 2px;
+      background: var(--white); border-radius: 2px;
+      transition: all var(--transition);
+    }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed; top: var(--nav-height); left: 0; right: 0;
+      background: var(--royal-blue-dark);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      padding: 1rem 1.5rem 1.5rem;
+      z-index: 999;
+      max-height: calc(100vh - var(--nav-height));
+      overflow-y: auto;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-nav-link {
+      display: block;
+      padding: 0.75rem 0;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.95rem; font-weight: 500;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .mobile-nav-link:last-child { border-bottom: none; }
+    .mobile-dropdown-label {
+      padding: 0.75rem 0 0.35rem;
+      color: var(--gold-light);
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .mobile-dropdown-item {
+      display: block;
+      padding: 0.55rem 1rem;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.875rem;
+    }
+
+    /* Page offset for fixed nav */
+    .page-section { padding-top: var(--nav-height); margin-top: calc(-1 * var(--nav-height)); }
+
+    /* =============================================
+       HERO SECTION
+       ============================================= */
+    #home {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(17,27,74,0.93) 0%, rgba(26,42,108,0.88) 60%, rgba(36,53,128,0.82) 100%),
+        url('assets/hero-bg.jpg') center/cover no-repeat;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: calc(var(--nav-height) + 3rem);
+      padding-bottom: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Decorative cross pattern overlay */
+    #home::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(201,168,76,0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(201,168,76,0.05) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow-line { width: 36px; height: 1px; background: var(--gold); }
+    .hero-eyebrow-text {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+      max-width: 700px;
+    }
+    .hero-title .accent { color: var(--gold-light); }
+
+    .hero-desc {
+      font-size: 1.05rem; color: rgba(255,255,255,0.78);
+      max-width: 560px; margin-bottom: 2.25rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 3.5rem; }
+
+    /* Scripture panels in hero */
+    .scripture-panels {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .scripture-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.75rem;
+      backdrop-filter: blur(8px);
+      position: relative;
+      overflow: hidden;
+    }
+    .scripture-card::before {
+      content: '\201C';
+      position: absolute; top: -0.5rem; left: 1rem;
+      font-family: var(--font-display);
+      font-size: 5rem; color: var(--gold);
+      opacity: 0.18; line-height: 1;
+      pointer-events: none;
+    }
+    .scripture-card--primary { grid-column: 1 / -1; }
+    .scripture-ref {
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.65rem;
+    }
+    .scripture-text {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      font-style: italic;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.65;
+    }
+
+    /* =============================================
+       SPIRITUAL DIRECTOR FEATURE
+       ============================================= */
+    .director-section {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .director-img-wrap {
+      position: relative;
+    }
+    .director-img-frame {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: var(--section-alt);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 3px solid var(--border);
+      position: relative;
+    }
+    .director-img-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .director-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.75rem; color: var(--muted);
+    }
+    .director-img-placeholder i { font-size: 3rem; color: var(--border); }
+    .director-img-placeholder p { font-size: 0.85rem; text-align: center; padding: 0 1rem; }
+
+    /* Gold accent frame corner */
+    .director-img-wrap::after {
+      content: '';
+      position: absolute; bottom: -16px; right: -16px;
+      width: 80%; height: 80%;
+      border: 3px solid var(--gold);
+      border-radius: var(--radius-lg);
+      z-index: -1;
+      opacity: 0.4;
+    }
+
+    .director-content .section-title { margin-bottom: 0.5rem; }
+    .director-meta {
+      font-size: 0.85rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 1.5rem;
+    }
+    .director-bio {
+      color: var(--muted);
+      font-size: 1rem; line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    /* =============================================
+       ABOUT SECTION (Subsections)
+       ============================================= */
+    .about-tabs {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .about-tab {
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      transition: all var(--transition);
+    }
+    .about-tab:hover, .about-tab.active {
+      background: var(--royal-blue);
+      border-color: var(--royal-blue);
+      color: var(--white);
+    }
+
+    .about-panel { display: none; }
+    .about-panel.active { display: block; }
+
+    .about-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .about-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem; font-weight: 600;
+      color: var(--royal-blue-dark);
+      margin-bottom: 0.75rem;
+    }
+    .about-card p {
+      color: var(--muted); line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+    .about-card p:last-child { margin-bottom: 0; }
+
+    /* Statement of Faith styled list */
+    .faith-list { margin-top: 1rem; }
+    .faith-list li {
+      display: flex; gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.95rem; line-height: 1.7;
+    }
+    .faith-list li:last-child { border-bottom: none; }
+    .faith-list li::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: 0.75rem;
+      margin-top: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    /* G12 Program grid */
+    .g12-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem; margin-top: 1.5rem;
+    }
+    .g12-card {
+      background: var(--section-alt);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+    }
+    .g12-card .number {
+      font-family: var(--font-display);
+      font-size: 2.5rem; font-weight: 600;
+      color: var(--royal-blue);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .g12-card p { font-size: 0.85rem; color: var(--muted); }
+
+    /* =============================================
+       VISION / MISSION BANNER STRIP
+       ============================================= */
+    .pillars-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    }
+    .pillar {
+      background: var(--royal-blue-mid);
+      padding: 2.5rem 2rem; text-align: center;
+      transition: background var(--transition);
+    }
+    .pillar:nth-child(2) { background: var(--royal-blue); }
+    .pillar:first-child { border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
+    .pillar:last-child  { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
+    .pillar:hover { background: var(--royal-blue-dark); }
+    .pillar-icon { font-size: 2rem; color: var(--gold-light); margin-bottom: 1rem; }
+    .pillar h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem; font-weight: 600;
+      color: var(--white); margin-bottom: 0.75rem;
+    }
+    .pillar p { font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 1.7; }
+
+    /* =============================================
+       CHURCH DIRECTORY
+       ============================================= */
+    .directory-intro {
+      background: var(--section-alt);
+      border-radius: var(--radius-lg);
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      border-left: 4px solid var(--gold);
+    }
+    .directory-intro p { color: var(--muted); }
+
+    /* Org Chart */
+    .org-chart-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      overflow-x: auto;
+    }
+    .org-chart { min-width: 600px; }
+    .org-level {
+      display: flex; justify-content: center; gap: 1.5rem;
+      margin-bottom: 0;
+      position: relative;
+    }
+    .org-level + .org-level { margin-top: 2.5rem; }
+
+    /* Connector lines */
+    .org-level::before {
+      content: '';
+      position: absolute; top: -1.25rem; left: 50%;
+      transform: translateX(-50%);
+      width: 2px; height: 1.25rem;
+      background: var(--border);
+    }
+    .org-level:first-child::before { display: none; }
+
+    .org-node {
+      background: var(--white);
+      border: 2px solid var(--royal-blue);
+      border-radius: var(--radius);
+      padding: 0.75rem 1.25rem;
+      text-align: center; min-width: 140px;
+      position: relative;
+    }
+    .org-node--gold { border-color: var(--gold); }
+    .org-node--gray { border-color: var(--border); }
+    .org-node .role {
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold-dark); margin-bottom: 0.25rem;
+    }
+    .org-node .name {
+      font-weight: 600; font-size: 0.9rem; color: var(--royal-blue-dark);
+    }
+    .org-node .dept {
+      font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem;
+    }
+
+    /* Directory Members Table */
+    .directory-table-wrap { overflow-x: auto; margin-top: 2rem; }
+    .directory-table {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .directory-table th {
+      background: var(--royal-blue);
+      color: var(--white);
+      padding: 0.85rem 1.25rem;
+      text-align: left; font-weight: 600;
+      font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .directory-table th:first-child { border-radius: var(--radius) 0 0 0; }
+    .directory-table th:last-child  { border-radius: 0 var(--radius) 0 0; }
+    .directory-table td {
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--body-text);
+    }
+    .directory-table tr:last-child td { border-bottom: none; }
+    .directory-table tr:nth-child(even) td { background: var(--off-white); }
+    .directory-table tr:hover td { background: var(--section-alt); }
+
+    /* =============================================
+       CONTACT & PRAYER FORMS
+       ============================================= */
+    .form-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;
+    }
+    .contact-info-box {
+      background: var(--royal-blue);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      color: var(--white);
+    }
+    .contact-info-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem; margin-bottom: 1.5rem;
+      color: var(--white);
+    }
+    .contact-detail {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.25rem;
+    }
+    .contact-detail i {
+      font-size: 1rem; color: var(--gold-light);
+      margin-top: 0.25rem; flex-shrink: 0;
+    }
+    .contact-detail-text p { font-size: 0.85rem; opacity: 0.7; margin-bottom: 0.1rem; }
+    .contact-detail-text strong { font-size: 0.95rem; color: var(--white); }
+
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem; font-weight: 600;
+      color: var(--royal-blue-dark);
+      margin-bottom: 1.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--royal-blue-dark);
+      margin-bottom: 0.45rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.95rem; color: var(--body-text);
+      background: var(--white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--royal-blue);
+      box-shadow: 0 0 0 3px rgba(26,42,108,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+
+    .checkbox-group {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .checkbox-group input[type="checkbox"] {
+      width: 18px; height: 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 0.1rem;
+      accent-color: var(--royal-blue);
+      flex-shrink: 0;
+    }
+    .checkbox-group label {
+      font-size: 0.9rem; color: var(--muted); line-height: 1.6;
+    }
+
+    .form-note {
+      font-size: 0.8rem; color: var(--muted);
+      margin-top: 0.75rem; font-style: italic;
+    }
+
+    /* Prayer request page specific */
+    .prayer-hero {
+      background: linear-gradient(135deg, var(--royal-blue-dark), var(--royal-blue-mid));
+      padding: 4rem 0;
+      text-align: center;
+      color: var(--white);
+    }
+    .prayer-icon {
+      font-size: 3rem; color: var(--gold-light); margin-bottom: 1rem;
+    }
+    .prayer-form-wrap { max-width: 680px; margin: 0 auto; }
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    .site-footer {
+      background: var(--royal-blue-dark);
+      color: rgba(255,255,255,0.75);
+      padding: 4rem 0 0;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-brand .nav-brand { margin-bottom: 1.25rem; }
+    .footer-tagline {
+      font-size: 0.875rem; line-height: 1.8;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 1.5rem;
+    }
+    .social-links { display: flex; gap: 0.75rem; }
+    .social-link {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      transition: all var(--transition);
+    }
+    .social-link:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--royal-blue-dark);
+      transform: translateY(-2px);
+    }
+    .footer-col h4 {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.25rem;
+    }
+    .footer-col ul li + li { margin-top: 0.6rem; }
+    .footer-col ul li a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.6);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 1.5rem 0;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.75rem;
+    }
+    .footer-copyright { font-size: 0.8rem; color: rgba(255,255,255,0.45); }
+    .footer-credits { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+
+    /* =============================================
+       SCROLL REVEAL ANIMATION
+       ============================================= */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* =============================================
+       RESPONSIVE — TABLET (768px)
+       ============================================= */
+    @media (max-width: 900px) {
+      .director-section { grid-template-columns: 1fr; gap: 2rem; }
+      .director-img-wrap { max-width: 400px; margin: 0 auto; }
+      .form-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .pillars-grid { grid-template-columns: 1fr; gap: 2px; }
+      .pillar:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+      .pillar:last-child  { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+      .pillar:nth-child(2) { border-radius: 0; }
+      .scripture-panels { grid-template-columns: 1fr; }
+      .scripture-card--primary { grid-column: 1; }
+    }
+
+    /* =============================================
+       RESPONSIVE — MOBILE (640px)
+       ============================================= */
+    @media (max-width: 640px) {
+      :root { --nav-height: 64px; }
+      .section { padding: 3.5rem 0; }
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .hero-title { font-size: 2.1rem; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { justify-content: center; }
+      .about-tabs { gap: 0.35rem; }
+      .about-card { padding: 1.5rem; }
+      .form-card { padding: 1.5rem; }
+      .contact-info-box { padding: 1.5rem; }
+    }
+
+    /* =============================================
+       ACTIVE NAV INDICATOR
+       ============================================= */
+    .nav-link.active::after {
+      content: '';
+      display: block; height: 2px;
+      background: var(--gold);
+      border-radius: 1px;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     ACCESSIBILITY: Skip Navigation
+     ============================================================ -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ============================================================
+     HEADER / NAVIGATION
+     ============================================================ -->
+<header class="site-header" role="banner">
+  <nav class="nav-inner" aria-label="Main navigation">
+
+    <!-- Brand / Logo -->
+    <a href="#home" class="nav-brand" aria-label="Joshua Generation Worldwide Ministries — Home">
+      <div class="nav-logo" aria-hidden="true">
+        <!--
+          LOGO IMAGE:
+          Replace the fallback text below with an <img> tag pointing to your logo.
+          Example: <img src="assets/logo.jpg" alt="JGWMI Logo" />
+          Make sure logo.jpg is in the /assets/ folder alongside index.html.
+        -->
+        <span class="nav-logo-fallback">JG</span>
+      </div>
+      <div class="nav-brand-text">
+        <div class="nav-brand-name">JGWMI</div>
+        <div class="nav-brand-tagline">Joshua Generation</div>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <ul class="nav-links" role="list">
+
+      <li class="nav-item">
+        <a href="#home" class="nav-link active" aria-current="page">Home</a>
+      </li>
+
+      <!-- ABOUT DROPDOWN -->
+      <li class="nav-item">
+        <a href="#about" class="nav-link" aria-haspopup="true" aria-expanded="false">
+          About <span class="chevron" aria-hidden="true">&#9662;</span>
+        </a>
+        <ul class="dropdown" role="menu" aria-label="About submenu">
+          <li><a href="#about" data-tab="character" role="menuitem">Character</a></li>
+          <li><a href="#about" data-tab="nature" role="menuitem">Its Nature</a></li>
+          <li><a href="#about" data-tab="motto" role="menuitem">Our Motto</a></li>
+          <li><a href="#about" data-tab="vision" role="menuitem">Our Vision</a></li>
+          <li><a href="#about" data-tab="mission" role="menuitem">Mission Statement</a></li>
+          <li><a href="#about" data-tab="faith" role="menuitem">Statement of Faith</a></li>
+          <li><a href="#about" data-tab="g12" role="menuitem">G12 Program</a></li>
+        </ul>
+      </li>
+
+      <li class="nav-item">
+        <a href="#contact" class="nav-link">Contact</a>
+      </li>
+
+      <!-- CHURCH DIRECTORY DROPDOWN -->
+      <li class="nav-item">
+        <a href="#directory" class="nav-link" aria-haspopup="true" aria-expanded="false">
+          Directory <span class="chevron" aria-hidden="true">&#9662;</span>
+        </a>
+        <ul class="dropdown" role="menu" aria-label="Directory submenu">
+          <li><a href="#directory" role="menuitem">Church Directory</a></li>
+          <li><a href="#directory" data-tab="chart" role="menuitem">Organizational Chart</a></li>
+        </ul>
+      </li>
+
+      <li class="nav-item">
+        <a href="#prayer" class="nav-link">Prayer Request</a>
+      </li>
+
+    </ul>
+
+    <!-- Hamburger for mobile -->
+    <button class="nav-toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- Mobile Menu -->
+<nav id="mobileMenu" class="mobile-menu" aria-label="Mobile navigation" hidden>
+  <a href="#home" class="mobile-nav-link">Home</a>
+  <div class="mobile-dropdown-label">About</div>
+  <a href="#about" data-tab="character" class="mobile-dropdown-item mobile-nav-link">Character</a>
+  <a href="#about" data-tab="nature" class="mobile-dropdown-item mobile-nav-link">Its Nature</a>
+  <a href="#about" data-tab="motto" class="mobile-dropdown-item mobile-nav-link">Our Motto</a>
+  <a href="#about" data-tab="vision" class="mobile-dropdown-item mobile-nav-link">Our Vision</a>
+  <a href="#about" data-tab="mission" class="mobile-dropdown-item mobile-nav-link">Mission Statement</a>
+  <a href="#about" data-tab="faith" class="mobile-dropdown-item mobile-nav-link">Statement of Faith</a>
+  <a href="#about" data-tab="g12" class="mobile-dropdown-item mobile-nav-link">G12 Program</a>
+  <a href="#contact" class="mobile-nav-link">Contact</a>
+  <div class="mobile-dropdown-label">Church Directory</div>
+  <a href="#directory" class="mobile-dropdown-item mobile-nav-link">Church Directory</a>
+  <a href="#directory" data-tab="chart" class="mobile-dropdown-item mobile-nav-link">Organizational Chart</a>
+  <a href="#prayer" class="mobile-nav-link">Prayer Request</a>
+</nav>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<main id="main-content">
+
+  <!-- ============================================================
+       SECTION: HOME / HERO
+       ============================================================ -->
+  <section id="home" class="page-section" aria-label="Welcome">
+
+    <div class="container hero-content">
+
+      <!-- Eyebrow label -->
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-line" aria-hidden="true"></span>
+        <span class="hero-eyebrow-text">Welcome to JGWMI</span>
+      </div>
+
+      <!-- Main headline -->
+      <h1 class="hero-title">
+        Joshua Generation<br />
+        <span class="accent">Worldwide Ministries</span>
+      </h1>
+
+      <!-- Hero sub-text -->
+      <!--
+        EDITABLE — HOME INTRO TEXT:
+        Replace the paragraph below with your church's main welcoming tagline or
+        a short intro statement (1–2 sentences).
+      -->
+      <p class="hero-desc">
+        Raised up to carry the glory of God to every nation — a generation of faithful believers walking in His power, purpose, and peace.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="hero-actions">
+        <a href="#about" class="btn btn--gold">
+          <i class="fa-solid fa-church" aria-hidden="true"></i>
+          Learn About Us
+        </a>
+        <a href="#prayer" class="btn btn--outline">
+          <i class="fa-solid fa-hands-praying" aria-hidden="true"></i>
+          Submit a Prayer
+        </a>
+      </div>
+
+      <!-- Scripture Panels -->
+      <div class="scripture-panels" aria-label="Scripture verses">
+
+        <!--
+          SCRIPTURE PANEL 1 (PRIMARY — spans full width):
+          Haggai 2:9
+        -->
+        <div class="scripture-card scripture-card--primary">
+          <div class="scripture-ref">Haggai 2:9 (NIV)</div>
+          <blockquote class="scripture-text">
+            "The glory of this present house will be greater than the glory of the former house," says the Lord Almighty. "And in this place I will grant peace," declares the Lord Almighty.
+          </blockquote>
+        </div>
+
+        <!--
+          SCRIPTURE PANEL 2:
+          Micah 7:15–16a
+        -->
+        <div class="scripture-card">
+          <div class="scripture-ref">Micah 7:15–16a (NLT)</div>
+          <blockquote class="scripture-text">
+            "Yes," says the LORD, "I will do mighty miracles for you, like those I did when I rescued you from slavery in Egypt."
+          </blockquote>
+        </div>
+
+        <!--
+          SCRIPTURE PANEL 3 — EXTRA SLOT:
+          You can add a third scripture verse here, or remove this card entirely.
+          Just duplicate the .scripture-card structure above.
+        -->
+        <div class="scripture-card">
+          <div class="scripture-ref">Micah 7:16a (NLT)</div>
+          <blockquote class="scripture-text">
+            All the nations of the world will stand amazed at what the LORD will do for you.
+          </blockquote>
+        </div>
+
+      </div><!-- /scripture-panels -->
+
+    </div><!-- /container -->
+  </section><!-- /#home -->
+
+
+  <!-- ============================================================
+       SECTION: SPIRITUAL DIRECTOR FEATURE
+       ============================================================ -->
+  <section class="section" aria-labelledby="director-heading">
+    <div class="container">
+      <div class="director-section reveal">
+
+        <!-- Portrait Photo -->
+        <div class="director-img-wrap" aria-hidden="true">
+          <div class="director-img-frame">
+            <!--
+              PORTRAIT IMAGE — SPIRITUAL DIRECTOR:
+              Replace the placeholder below with an <img> tag:
+              <img src="assets/director.jpg" alt="Name, Spiritual Director of JGWMI" />
+
+              Recommended: use a high-quality portrait, min 600×750px, JPG or WebP.
+              The frame is 4:5 aspect ratio.
+            -->
+            <div class="director-img-placeholder">
+              <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+              <p>Portrait of the<br />Spiritual Director</p>
+              <p style="font-size:0.75rem;opacity:0.6;">Replace with: assets/director.jpg</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="director-content">
+          <span class="section-label">Leadership</span>
+          <h2 class="section-title" id="director-heading">
+            The Spiritual Director of Joshua Generation Worldwide Ministries, Inc.
+          </h2>
+          <div class="gold-divider" aria-hidden="true"></div>
+
+          <!--
+            EDITABLE — SPIRITUAL DIRECTOR TITLE / NAME:
+            Replace "Ptr. [Full Name]" with the Spiritual Director's actual name and title.
+          -->
+          <p class="director-meta">Ptr. [Full Name Here] — Founder &amp; Spiritual Director</p>
+
+          <!--
+            EDITABLE — DIRECTOR BIO:
+            Replace the paragraphs below with the Spiritual Director's biography.
+            Recommended: 2–3 paragraphs describing calling, background, and vision.
+          -->
+          <p class="director-bio">
+            [Insert the Spiritual Director's biography here. Describe their calling, ministry journey, and heart for the Joshua Generation. This section should be 2–3 paragraphs.]
+          </p>
+          <p class="director-bio">
+            [Continue biography — vision for the church, key achievements, and message to the congregation.]
+          </p>
+
+          <a href="#about" class="btn btn--blue">
+            Our Story &amp; Mission
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION: PILLARS (Vision / Mission / Character at a Glance)
+       ============================================================ -->
+  <div class="section section--dark" aria-label="Church Pillars" role="region">
+    <div class="container reveal">
+      <div class="text-center" style="margin-bottom: 2.5rem;">
+        <span class="section-label">Who We Are</span>
+        <h2 class="section-title">Built on Faith, Community &amp; Purpose</h2>
+      </div>
+      <div class="pillars-grid">
+
+        <!-- Pillar 1: Character -->
+        <div class="pillar">
+          <div class="pillar-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Our Character</h3>
+          <!--
+            EDITABLE — PILLAR 1: OUR CHARACTER (short summary)
+            Replace with a 1–2 sentence summary of the church's character.
+          -->
+          <p>[Short description of the church's character — godly, servant-hearted, Spirit-filled, etc.]</p>
+        </div>
+
+        <!-- Pillar 2: Vision -->
+        <div class="pillar">
+          <div class="pillar-icon" aria-hidden="true"><i class="fa-solid fa-eye"></i></div>
+          <h3>Our Vision</h3>
+          <!--
+            EDITABLE — PILLAR 2: OUR VISION (short summary)
+            Replace with a concise statement of the church's vision.
+          -->
+          <p>[Short vision statement — e.g., "To raise a generation of Joshua's who will possess the land for God's glory."]</p>
+        </div>
+
+        <!-- Pillar 3: Mission -->
+        <div class="pillar">
+          <div class="pillar-icon" aria-hidden="true"><i class="fa-solid fa-bullseye"></i></div>
+          <h3>Our Mission</h3>
+          <!--
+            EDITABLE — PILLAR 3: OUR MISSION (short summary)
+            Replace with a concise mission statement.
+          -->
+          <p>[Short mission statement — e.g., "To evangelize, disciple, and send believers equipped for the Great Commission."]</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       SECTION: ABOUT (Full, Tabbed)
+       ============================================================ -->
+  <section id="about" class="section section--alt page-section" aria-labelledby="about-heading">
+    <div class="container">
+
+      <div class="text-center reveal">
+        <span class="section-label">About JGWMI</span>
+        <h2 class="section-title" id="about-heading">Know Who We Are</h2>
+        <div class="gold-divider" aria-hidden="true"></div>
+        <p class="section-subtitle">
+          Explore the character, nature, vision, and faith that define Joshua Generation Worldwide Ministries, Inc.
+        </p>
+      </div>
+
+      <!-- Tab Navigation -->
+      <div class="about-tabs" role="tablist" aria-label="About sections">
+        <button class="about-tab active" role="tab" aria-selected="true" aria-controls="tab-character" id="btn-character" data-tab="character">Character</button>
+        <button class="about-tab" role="tab" aria-selected="false" aria-controls="tab-nature" id="btn-nature" data-tab="nature">Its Nature</button>
+        <button class="about-tab" role="tab" aria-selected="false" aria-controls="tab-motto" id="btn-motto" data-tab="motto">Our Motto</button>
+        <button class="about-tab" role="tab" aria-selected="false" aria-controls="tab-vision" id="btn-vision" data-tab="vision">Our Vision</button>
+        <button class="about-tab" role="tab" aria-selected="false" aria-controls="tab-mission" id="btn-mission" data-tab="mission">Mission Statement</button>
+        <button class="about-tab" role="tab" aria-selected="false" aria-controls="tab-faith" id="btn-faith" data-tab="faith">Statement of Faith</button>
+        <button class="about-tab" role="tab" aria-selected="false" aria-controls="tab-g12" id="btn-g12" data-tab="g12">G12 Program</button>
+      </div>
+
+      <!-- ── TAB: CHARACTER ────────────────────────────────────── -->
+      <div class="about-panel active about-card reveal" id="tab-character" role="tabpanel" aria-labelledby="btn-character">
+        <h3>Character</h3>
+        <!--
+          EDITABLE — ABOUT: CHARACTER
+          Paste in the full text describing the church's character here.
+          Use multiple <p> tags for separate paragraphs.
+        -->
+        <p>[Insert the full text for "Character" here. Describe the spiritual and moral character of Joshua Generation Worldwide Ministries. This could include your values, how the church carries itself, and what distinguishes the congregation in its conduct and walk with God.]</p>
+        <p>[Additional paragraph for Character if needed.]</p>
+      </div>
+
+      <!-- ── TAB: ITS NATURE ───────────────────────────────────── -->
+      <div class="about-panel about-card" id="tab-nature" role="tabpanel" aria-labelledby="btn-nature" hidden>
+        <h3>Its Nature</h3>
+        <!--
+          EDITABLE — ABOUT: ITS NATURE
+          Describe the nature of the ministry — apostolic, prophetic, intercessory, etc.
+        -->
+        <p>[Insert the full text for "Its Nature" here. Describe what kind of ministry JGWMI is — its spiritual DNA, the type of church it is (local, international, cell-based, etc.), and the nature of its calling and operation.]</p>
+        <p>[Additional paragraph for Its Nature if needed.]</p>
+      </div>
+
+      <!-- ── TAB: OUR MOTTO ────────────────────────────────────── -->
+      <div class="about-panel about-card" id="tab-motto" role="tabpanel" aria-labelledby="btn-motto" hidden>
+        <h3>Our Motto</h3>
+        <!--
+          EDITABLE — ABOUT: OUR MOTTO
+          Insert the church's official motto and an explanation.
+        -->
+        <p style="font-family: var(--font-display); font-size: 1.4rem; font-style: italic; color: var(--royal-blue-dark); margin-bottom: 1rem;">
+          "[Insert JGWMI's official motto here]"
+        </p>
+        <p>[Explain the meaning and significance of the motto — what it represents for the ministry and its vision for the generations it serves.]</p>
+      </div>
+
+      <!-- ── TAB: OUR VISION ───────────────────────────────────── -->
+      <div class="about-panel about-card" id="tab-vision" role="tabpanel" aria-labelledby="btn-vision" hidden>
+        <h3>Our Vision</h3>
+        <!--
+          EDITABLE — ABOUT: OUR VISION
+          Insert the full vision statement and any supporting text.
+        -->
+        <p>[Insert the full Vision Statement here. This should articulate what JGWMI believes God has called it to accomplish — the ideal future state of the ministry, its reach, and its impact on the nations.]</p>
+        <p>[Supporting vision text — biblical basis, scope of vision, timeline or generational vision, etc.]</p>
+      </div>
+
+      <!-- ── TAB: MISSION STATEMENT ────────────────────────────── -->
+      <div class="about-panel about-card" id="tab-mission" role="tabpanel" aria-labelledby="btn-mission" hidden>
+        <h3>Our Mission Statement</h3>
+        <!--
+          EDITABLE — ABOUT: MISSION STATEMENT
+          Insert the official Mission Statement and supporting explanation.
+        -->
+        <p>[Insert the official Mission Statement of JGWMI. This should define the church's primary purpose — what it does, for whom, and how it fulfills the Great Commission.]</p>
+        <p>[You may add further explanation of how the mission is carried out in the local church, community, and mission fields.]</p>
+      </div>
+
+      <!-- ── TAB: STATEMENT OF FAITH ──────────────────────────── -->
+      <div class="about-panel about-card" id="tab-faith" role="tabpanel" aria-labelledby="btn-faith" hidden>
+        <h3>Statement of Faith</h3>
+        <p style="color: var(--muted); margin-bottom: 1.5rem;">
+          We believe in the foundational truths of the Christian faith as revealed in the Holy Scriptures.
+          <!--
+            EDITABLE — INTRO TEXT for Statement of Faith.
+            Adjust the sentence above as needed.
+          -->
+        </p>
+        <!--
+          EDITABLE — STATEMENT OF FAITH ARTICLES:
+          Each <li> below is one article of faith.
+          Replace placeholder text with your actual Statement of Faith points.
+          Add or remove <li> items as needed.
+        -->
+        <ul class="faith-list" aria-label="Articles of faith">
+          <li>We believe in the Holy Trinity — one God eternally existing in three persons: Father, Son, and Holy Spirit.</li>
+          <li>We believe in the divine inspiration, infallibility, and supreme authority of the Holy Scriptures.</li>
+          <li>We believe in the virgin birth, sinless life, atoning death, bodily resurrection, and ascension of Jesus Christ.</li>
+          <li>We believe in salvation by grace through faith in Jesus Christ alone.</li>
+          <li>We believe in the baptism of the Holy Spirit as a distinct experience for believers, evidenced by speaking in tongues.</li>
+          <li>We believe in divine healing as provided in the atonement of Christ.</li>
+          <li>We believe in the imminent, personal, bodily return of Jesus Christ.</li>
+          <li>[Add additional articles of faith here — e.g., the Church, the Great Commission, end-times, etc.]</li>
+        </ul>
+      </div>
+
+      <!-- ── TAB: G12 PROGRAM ──────────────────────────────────── -->
+      <div class="about-panel about-card" id="tab-g12" role="tabpanel" aria-labelledby="btn-g12" hidden>
+        <h3>G12 Program</h3>
+        <!--
+          EDITABLE — G12 PROGRAM DESCRIPTION:
+          Insert the description of the G12 (Government of 12) discipleship model used by JGWMI.
+        -->
+        <p>[Insert an introduction to the G12 Program (Government of 12). Describe what the G12 vision is, how it was adopted by JGWMI, and how it drives the church's discipleship and leadership development model.]</p>
+        <p>[Explain the cell group structure, the Win-Consolidate-Disciple-Send process, and how members progress through the G12 network.]</p>
+
+        <!-- G12 Key Stats / Highlights — edit numbers/labels as needed -->
+        <div class="g12-grid">
+          <div class="g12-card">
+            <div class="number">12</div>
+            <p>Core leaders in every cell group network</p>
+          </div>
+          <div class="g12-card">
+            <div class="number">4</div>
+            <p>Steps: Win · Consolidate · Disciple · Send</p>
+          </div>
+          <div class="g12-card">
+            <div class="number">&#8734;</div>
+            <p>Multiplying disciples across generations</p>
+          </div>
+          <!--
+            EDITABLE — G12 STATS:
+            Update the numbers and labels above to reflect JGWMI's actual G12 program data,
+            or remove cards as appropriate.
+          -->
+        </div>
+
+      </div><!-- /tab-g12 -->
+
+    </div>
+  </section><!-- /#about -->
+
+
+  <!-- ============================================================
+       SECTION: CONTACT
+       ============================================================ -->
+  <section id="contact" class="section page-section" aria-labelledby="contact-heading">
+    <div class="container">
+
+      <div class="text-center reveal" style="margin-bottom: 3rem;">
+        <span class="section-label">Get in Touch</span>
+        <h2 class="section-title" id="contact-heading">Contact Us</h2>
+        <div class="gold-divider" aria-hidden="true"></div>
+        <p class="section-subtitle">
+          We'd love to hear from you. Reach out with questions, inquiries, or simply to connect with the JGWMI family.
+        </p>
+      </div>
+
+      <div class="form-grid reveal">
+
+        <!-- Contact Info Box -->
+        <div class="contact-info-box">
+          <h3>Church Information</h3>
+
+          <!--
+            EDITABLE — CHURCH ADDRESS:
+            Replace the placeholder below with the actual church address.
+          -->
+          <div class="contact-detail">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <div class="contact-detail-text">
+              <p>Address</p>
+              <strong>[Church Address Line 1]<br />[City, Province, ZIP Code]</strong>
+            </div>
+          </div>
+
+          <!--
+            EDITABLE — CHURCH PHONE:
+          -->
+          <div class="contact-detail">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <div class="contact-detail-text">
+              <p>Phone</p>
+              <strong>[+63 XXX XXX XXXX]</strong>
+            </div>
+          </div>
+
+          <!--
+            EDITABLE — CHURCH EMAIL:
+          -->
+          <div class="contact-detail">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <div class="contact-detail-text">
+              <p>Email</p>
+              <strong>[email@jgwmi.org]</strong>
+            </div>
+          </div>
+
+          <!--
+            EDITABLE — SERVICE SCHEDULE:
+            Add / edit service times below.
+          -->
+          <div class="contact-detail">
+            <i class="fa-solid fa-clock" aria-hidden="true"></i>
+            <div class="contact-detail-text">
+              <p>Service Schedule</p>
+              <strong>Sunday — [Time AM/PM]<br />Wednesday — [Time PM] (Prayer)</strong>
+            </div>
+          </div>
+
+          <!-- Social links repeated in contact box -->
+          <div class="social-links" style="margin-top: 1.5rem;" aria-label="Social media links">
+            <a href="https://www.facebook.com/joshuagenchurch" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="https://x.com/joshuagenchurch" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Twitter / X">
+              <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.instagram.com/joshuagenchurch/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.youtube.com/@JGWMI" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+              <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+            </a>
+          </div>
+
+        </div><!-- /contact-info-box -->
+
+        <!-- Contact Form -->
+        <!--
+          FORMSPREE SETUP:
+          1. Go to https://formspree.io and create a free account.
+          2. Create a new form — you'll get a form endpoint like: https://formspree.io/f/XXXXXXXX
+          3. Replace "https://formspree.io/f/YOUR_FORM_ID" in the action attribute below
+             with your actual Formspree endpoint URL.
+          4. Formspree handles email delivery, spam filtering, and submissions — no backend needed.
+          5. For Netlify hosting instead: remove the action URL and add data-netlify="true" to the <form> tag.
+        -->
+        <div class="form-card reveal">
+          <h3>Send Us a Message</h3>
+          <form
+            action="https://formspree.io/f/YOUR_FORM_ID"
+            method="POST"
+            aria-label="Contact form"
+            novalidate
+          >
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-name">Full Name <span aria-hidden="true" style="color:#c0392b;">*</span></label>
+                <input type="text" id="contact-name" name="name" placeholder="Your name" required autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email Address <span aria-hidden="true" style="color:#c0392b;">*</span></label>
+                <input type="email" id="contact-email" name="email" placeholder="you@example.com" required autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-phone">Phone Number</label>
+              <input type="tel" id="contact-phone" name="phone" placeholder="+63 XXX XXX XXXX" autocomplete="tel" />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-subject">Subject</label>
+              <input type="text" id="contact-subject" name="subject" placeholder="How can we help?" />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Message <span aria-hidden="true" style="color:#c0392b;">*</span></label>
+              <textarea id="contact-message" name="message" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <!-- Formspree honeypot spam field (hidden) -->
+            <input type="text" name="_gotcha" style="display:none" aria-hidden="true" tabindex="-1" />
+
+            <button type="submit" class="btn btn--blue" style="width: 100%; justify-content: center;">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              Send Message
+            </button>
+            <p class="form-note">We aim to respond within 1–2 business days.</p>
+          </form>
+        </div><!-- /form-card -->
+
+      </div><!-- /form-grid -->
+    </div>
+  </section><!-- /#contact -->
+
+
+  <!-- ============================================================
+       SECTION: CHURCH DIRECTORY
+       ============================================================ -->
+  <section id="directory" class="section section--alt page-section" aria-labelledby="directory-heading">
+    <div class="container">
+
+      <div class="text-center reveal" style="margin-bottom: 3rem;">
+        <span class="section-label">Our Family</span>
+        <h2 class="section-title" id="directory-heading">Church Directory</h2>
+        <div class="gold-divider" aria-hidden="true"></div>
+        <p class="section-subtitle">
+          Meet the leaders, ministers, and members who make up the body of Joshua Generation Worldwide Ministries, Inc.
+        </p>
+      </div>
+
+      <!-- Directory intro note -->
+      <div class="directory-intro reveal">
+        <!--
+          EDITABLE — DIRECTORY INTRO NOTE:
+          Replace the paragraph below with any notes about the directory — privacy policy, update instructions, etc.
+        -->
+        <p><strong>Note:</strong> This directory is for internal church use. All information is kept confidential within the JGWMI family. If you need to update your information, please contact the church office at [email@jgwmi.org].</p>
+      </div>
+
+      <!-- Directory Tab Selector (Directory / Org Chart) -->
+      <div class="about-tabs" role="tablist" aria-label="Directory sections" style="margin-bottom: 2rem;">
+        <button class="about-tab active" role="tab" aria-selected="true" aria-controls="dir-members" id="btn-dir-members" data-dirtab="members">
+          <i class="fa-solid fa-users" aria-hidden="true"></i> Members
+        </button>
+        <button class="about-tab" role="tab" aria-selected="false" aria-controls="dir-chart" id="btn-dir-chart" data-dirtab="chart">
+          <i class="fa-solid fa-sitemap" aria-hidden="true"></i> Organizational Chart
+        </button>
+      </div>
+
+      <!-- ── DIRECTORY TAB: MEMBERS ───────────────────────────── -->
+      <div id="dir-members" role="tabpanel" aria-labelledby="btn-dir-members">
+        <div class="directory-table-wrap reveal">
+          <!--
+            EDITABLE — CHURCH DIRECTORY TABLE:
+            Replace the sample rows below with actual church member data.
+            Add as many <tr> rows as needed inside <tbody>.
+            Columns: Full Name | Role / Ministry | Contact | Location
+            You may also add or remove <th> / <td> columns to fit your needs.
+
+            PRIVACY TIP: Consider omitting personal contact details from this page
+            if it is publicly accessible. Use a password-protected page or members-only
+            section for sensitive information. This template shows structure only.
+          -->
+          <table class="directory-table" aria-label="Church member directory">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Full Name</th>
+                <th scope="col">Role / Ministry</th>
+                <th scope="col">Department</th>
+                <th scope="col">Contact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>[Ptr. Full Name]</td>
+                <td>Spiritual Director / Senior Pastor</td>
+                <td>Leadership</td>
+                <td>[phone or email]</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>[Full Name]</td>
+                <td>Associate Pastor</td>
+                <td>Leadership</td>
+                <td>[phone or email]</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>[Full Name]</td>
+                <td>Worship Leader</td>
+                <td>Worship Team</td>
+                <td>[phone or email]</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>[Full Name]</td>
+                <td>Cell Group Leader</td>
+                <td>G12 Ministry</td>
+                <td>[phone or email]</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>[Full Name]</td>
+                <td>Children's Ministry</td>
+                <td>Kingdom Kids</td>
+                <td>[phone or email]</td>
+              </tr>
+              <!-- Add more rows here following the same pattern -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── DIRECTORY TAB: ORG CHART ─────────────────────────── -->
+      <div id="dir-chart" role="tabpanel" aria-labelledby="btn-dir-chart" hidden>
+        <div class="org-chart-wrap reveal" aria-label="Organizational chart">
+          <!--
+            EDITABLE — ORG CHART:
+            This is a pure CSS/HTML org chart.
+            Each .org-level is a horizontal row.
+            Each .org-node is a person/role box.
+            Modify .role, .name, and .dept for each position.
+            Add more .org-node elements in the same .org-level to add peer positions.
+            Add more .org-level divs to add deeper hierarchy levels.
+
+            The connecting lines are drawn with CSS border/pseudo-elements.
+          -->
+          <div class="org-chart" aria-label="Church organizational hierarchy">
+
+            <!-- Level 1: Top Leadership -->
+            <div class="org-level">
+              <div class="org-node org-node--gold">
+                <div class="role">Spiritual Director</div>
+                <div class="name">[Ptr. Full Name]</div>
+                <div class="dept">Founder</div>
+              </div>
+            </div>
+
+            <!-- Level 2: Pastors -->
+            <div class="org-level">
+              <div class="org-node">
+                <div class="role">Senior Pastor</div>
+                <div class="name">[Ptr. Full Name]</div>
+                <div class="dept">Pastoral Team</div>
+              </div>
+              <div class="org-node">
+                <div class="role">Associate Pastor</div>
+                <div class="name">[Full Name]</div>
+                <div class="dept">Pastoral Team</div>
+              </div>
+            </div>
+
+            <!-- Level 3: Ministry Heads -->
+            <div class="org-level">
+              <div class="org-node org-node--gray">
+                <div class="role">Ministry Head</div>
+                <div class="name">[Full Name]</div>
+                <div class="dept">Worship</div>
+              </div>
+              <div class="org-node org-node--gray">
+                <div class="role">Ministry Head</div>
+                <div class="name">[Full Name]</div>
+                <div class="dept">G12 / Cell Groups</div>
+              </div>
+              <div class="org-node org-node--gray">
+                <div class="role">Ministry Head</div>
+                <div class="name">[Full Name]</div>
+                <div class="dept">Children's Ministry</div>
+              </div>
+              <div class="org-node org-node--gray">
+                <div class="role">Ministry Head</div>
+                <div class="name">[Full Name]</div>
+                <div class="dept">Outreach / Missions</div>
+              </div>
+            </div>
+
+            <!-- Level 4: Staff / Leaders — add more levels as needed -->
+            <div class="org-level">
+              <div class="org-node org-node--gray" style="border-style: dashed;">
+                <div class="role">Cell Leader</div>
+                <div class="name">[Full Name]</div>
+                <div class="dept">G12 Network</div>
+              </div>
+              <div class="org-node org-node--gray" style="border-style: dashed;">
+                <div class="role">Cell Leader</div>
+                <div class="name">[Full Name]</div>
+                <div class="dept">G12 Network</div>
+              </div>
+              <div class="org-node org-node--gray" style="border-style: dashed;">
+                <div class="role">Secretary</div>
+                <div class="name">[Full Name]</div>
+                <div class="dept">Administration</div>
+              </div>
+              <!-- Add more nodes / levels here as needed -->
+            </div>
+
+          </div><!-- /org-chart -->
+        </div>
+      </div><!-- /dir-chart panel -->
+
+    </div>
+  </section><!-- /#directory -->
+
+
+  <!-- ============================================================
+       SECTION: PRAYER REQUEST
+       ============================================================ -->
+  <section id="prayer" class="section page-section" aria-labelledby="prayer-heading">
+
+    <!-- Prayer Hero Banner -->
+    <div class="prayer-hero" style="margin-bottom: 0;">
+      <div class="container">
+        <div class="prayer-icon" aria-hidden="true">
+          <i class="fa-solid fa-hands-praying"></i>
+        </div>
+        <span class="section-label" style="color: var(--gold-light);">Submit a Request</span>
+        <h2 class="section-title" id="prayer-heading" style="margin: 0.5rem auto 0.75rem; max-width: 560px;">Prayer Request</h2>
+        <p style="color: rgba(255,255,255,0.75); max-width: 520px; margin: 0 auto; font-size: 1rem; line-height: 1.75;">
+          <!--
+            EDITABLE — PRAYER INTRO TEXT:
+            Replace with your own invitation text for prayer requests.
+          -->
+          We believe in the power of prayer. Submit your request below and our prayer team will lift you up before the Lord. You are not alone.
+        </p>
+      </div>
+    </div>
+
+    <div class="section section--alt" style="padding-top: 3rem;">
+      <div class="container">
+        <div class="prayer-form-wrap">
+
+          <!--
+            PRAYER FORM — FORMSPREE SETUP:
+            Same as the contact form above.
+            Replace "https://formspree.io/f/YOUR_PRAYER_FORM_ID" with your
+            Formspree endpoint. You can create a SEPARATE Formspree form for prayer
+            requests so they go to a dedicated inbox / prayer team email.
+          -->
+          <div class="form-card reveal">
+            <h3 style="text-align:center;">
+              <i class="fa-solid fa-cross" aria-hidden="true" style="color: var(--gold-dark); margin-right: 0.5rem; font-size: 1.2rem;"></i>
+              Submit Your Prayer Request
+            </h3>
+            <p style="color: var(--muted); font-size: 0.9rem; text-align: center; margin-bottom: 1.75rem;">
+              All requests are treated with care and confidentiality by our prayer team.
+            </p>
+
+            <form
+              action="https://formspree.io/f/YOUR_PRAYER_FORM_ID"
+              method="POST"
+              aria-label="Prayer request form"
+              novalidate
+            >
+
+              <div class="form-group">
+                <label for="prayer-name">Your Name <span aria-hidden="true" style="color:#c0392b;">*</span></label>
+                <input type="text" id="prayer-name" name="name" placeholder="Your full name" required autocomplete="name" />
+              </div>
+
+              <div class="form-group">
+                <label for="prayer-email">Email Address</label>
+                <input type="email" id="prayer-email" name="email" placeholder="you@example.com (optional)" autocomplete="email" />
+                <p class="form-note">Optional — provide if you'd like us to follow up with you.</p>
+              </div>
+
+              <!--
+                CONFIDENTIALITY CHECKBOX:
+                This flags the request as confidential so the prayer team knows
+                to keep it strictly within the leadership/prayer team only.
+              -->
+              <div class="checkbox-group">
+                <input type="checkbox" id="prayer-confidential" name="confidential" value="yes" />
+                <label for="prayer-confidential">
+                  <strong>Keep this request confidential.</strong>
+                  Only the designated prayer team leaders will see this request — it will not be shared publicly or with the general congregation.
+                </label>
+              </div>
+
+              <!--
+                PRAYER CATEGORY (optional dropdown):
+                Help route requests to the right ministry area.
+              -->
+              <div class="form-group">
+                <label for="prayer-category">Prayer Category</label>
+                <select id="prayer-category" name="category">
+                  <option value="">— Select a category (optional) —</option>
+                  <option value="healing">Healing &amp; Health</option>
+                  <option value="family">Family &amp; Relationships</option>
+                  <option value="finances">Financial Breakthrough</option>
+                  <option value="salvation">Salvation</option>
+                  <option value="guidance">Guidance &amp; Direction</option>
+                  <option value="spiritual-growth">Spiritual Growth</option>
+                  <option value="deliverance">Deliverance</option>
+                  <option value="thanksgiving">Thanksgiving / Praise Report</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="prayer-request">
+                  Your Prayer Request <span aria-hidden="true" style="color:#c0392b;">*</span>
+                </label>
+                <textarea
+                  id="prayer-request"
+                  name="prayer_request"
+                  placeholder="Please share what you'd like us to pray for. Be as specific or as general as you feel comfortable with."
+                  required
+                  style="min-height: 180px;"
+                ></textarea>
+              </div>
+
+              <!-- Formspree honeypot -->
+              <input type="text" name="_gotcha" style="display:none" aria-hidden="true" tabindex="-1" />
+
+              <!-- Redirect after submission — Formspree feature -->
+              <input type="hidden" name="_next" value="https://yourusername.github.io/YOUR_REPO/thank-you.html" />
+              <!--
+                EDITABLE — THANK YOU REDIRECT:
+                Update the value above to your actual GitHub Pages URL + /thank-you.html
+                Example: https://joshuagenwmi.github.io/website/thank-you.html
+                Or remove this hidden input to use Formspree's default thank-you page.
+              -->
+
+              <button type="submit" class="btn btn--gold" style="width: 100%; justify-content: center; padding: 1rem;">
+                <i class="fa-solid fa-hands-praying" aria-hidden="true"></i>
+                Submit Prayer Request
+              </button>
+
+              <p class="form-note" style="text-align:center; margin-top: 1rem;">
+                "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God." — Philippians 4:6 (NIV)
+              </p>
+
+            </form>
+          </div><!-- /form-card -->
+
+        </div><!-- /prayer-form-wrap -->
+      </div>
+    </div>
+
+  </section><!-- /#prayer -->
+
+</main>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Brand Column -->
+      <div class="footer-brand">
+        <a href="#home" class="nav-brand" aria-label="JGWMI Home">
+          <div class="nav-logo" aria-hidden="true">
+            <span class="nav-logo-fallback">JG</span>
+          </div>
+          <div class="nav-brand-text">
+            <div class="nav-brand-name">JGWMI</div>
+            <div class="nav-brand-tagline">Joshua Generation</div>
+          </div>
+        </a>
+        <!--
+          EDITABLE — FOOTER TAGLINE:
+          Replace the text below with a short church description or mission tagline.
+        -->
+        <p class="footer-tagline">
+          Joshua Generation Worldwide Ministries, Inc. — Raising a generation of God's covenant people to walk in faith, power, and purpose for the glory of Christ.
+        </p>
+        <!-- Social Icons -->
+        <div class="social-links" aria-label="Social media">
+          <a href="https://www.facebook.com/joshuagenchurch" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+          </a>
+          <a href="https://x.com/joshuagenchurch" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Twitter / X">
+            <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.instagram.com/joshuagenchurch/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.youtube.com/@JGWMI" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+            <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#directory">Church Directory</a></li>
+          <li><a href="#prayer">Prayer Request</a></li>
+        </ul>
+      </div>
+
+      <!-- About Links -->
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#about" data-tab="character">Character</a></li>
+          <li><a href="#about" data-tab="vision">Our Vision</a></li>
+          <li><a href="#about" data-tab="mission">Mission</a></li>
+          <li><a href="#about" data-tab="faith">Statement of Faith</a></li>
+          <li><a href="#about" data-tab="g12">G12 Program</a></li>
+        </ul>
+      </div>
+
+      <!-- Connect Column -->
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <!--
+            EDITABLE — FOOTER CONNECT LINKS:
+            Update these links with actual social/streaming pages.
+          -->
+          <li><a href="https://www.facebook.com/joshuagenchurch" target="_blank" rel="noopener noreferrer">Facebook Page</a></li>
+          <li><a href="https://www.youtube.com/@JGWMI" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+          <li><a href="https://www.instagram.com/joshuagenchurch/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://x.com/joshuagenchurch" target="_blank" rel="noopener noreferrer">Twitter / X</a></li>
+        </ul>
+      </div>
+
+    </div><!-- /footer-grid -->
+
+    <!-- Footer Bottom Bar -->
+    <div class="footer-bottom">
+      <p class="footer-copyright">
+        &copy; <span id="footer-year"></span> Joshua Generation Worldwide Ministries, Inc. All rights reserved.
+      </p>
+      <p class="footer-credits">
+        <!--
+          EDITABLE — CREDITS / LEGAL:
+          You can add a Privacy Policy link, Terms link, or remove this entirely.
+        -->
+        Powered by faith &amp; built for the glory of God.
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     JAVASCRIPT — Navigation, Tabs, Scroll Reveal
+     ============================================================ -->
+<script>
+  /* ── Dynamic copyright year ── */
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  /* ── Mobile hamburger menu ── */
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  navToggle.addEventListener('click', function () {
+    const isOpen = mobileMenu.classList.contains('open');
+    mobileMenu.classList.toggle('open');
+    mobileMenu.hidden = isOpen;
+    navToggle.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(!isOpen));
+    navToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+  });
+
+  /* Close mobile menu on link click */
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      mobileMenu.hidden = true;
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ── Active nav highlighting on scroll ── */
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+
+  const observerOpts = { rootMargin: '-40% 0px -55% 0px' };
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, observerOpts);
+
+  document.querySelectorAll('section[id]').forEach(s => sectionObserver.observe(s));
+
+  /* ── About section tabs ── */
+  function initTabs(tabSelector, panelSelector) {
+    const tabs = document.querySelectorAll(tabSelector);
+    tabs.forEach(tab => {
+      tab.addEventListener('click', function () {
+        const tabName = this.dataset.tab || this.dataset.dirtab;
+
+        /* Deactivate all tabs in this group */
+        tabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+
+        /* Hide all panels in this group */
+        document.querySelectorAll(panelSelector).forEach(p => {
+          p.classList.remove('active');
+          p.hidden = true;
+        });
+
+        /* Activate clicked tab */
+        this.classList.add('active');
+        this.setAttribute('aria-selected', 'true');
+
+        /* Show target panel */
+        const targetId = this.getAttribute('aria-controls');
+        const targetPanel = document.getElementById(targetId);
+        if (targetPanel) {
+          targetPanel.classList.add('active');
+          targetPanel.hidden = false;
+        }
+      });
+    });
+  }
+
+  initTabs('[data-tab]', '.about-panel');
+  initTabs('[data-dirtab]', '#dir-members, #dir-chart');
+
+  /* ── Dropdown nav links that set tab on arrival ── */
+  document.querySelectorAll('a[data-tab]').forEach(link => {
+    link.addEventListener('click', function (e) {
+      const tabName = this.dataset.tab;
+      /* After scroll to #about, trigger the correct tab */
+      setTimeout(() => {
+        const btn = document.querySelector(`[data-tab="${tabName}"]`);
+        if (btn && btn.tagName === 'BUTTON') btn.click();
+      }, 600);
+    });
+  });
+
+  /* ── Directory chart tab from dropdown ── */
+  document.querySelectorAll('a[data-tab="chart"]').forEach(link => {
+    link.addEventListener('click', function () {
+      setTimeout(() => {
+        const chartBtn = document.querySelector('[data-dirtab="chart"]');
+        if (chartBtn) chartBtn.click();
+      }, 600);
+    });
+  });
+
+  /* ── Scroll Reveal Animation ── */
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ── Form submission feedback ── */
+  document.querySelectorAll('form').forEach(form => {
+    form.addEventListener('submit', function (e) {
+      /* Basic required-field validation before Formspree handles it */
+      let valid = true;
+      this.querySelectorAll('[required]').forEach(field => {
+        if (!field.value.trim()) {
+          valid = false;
+          field.style.borderColor = '#c0392b';
+          field.addEventListener('input', () => field.style.borderColor = '', { once: true });
+        }
+      });
+      if (!valid) {
+        e.preventDefault();
+        const firstInvalid = this.querySelector('[required]:placeholder-shown, [required][value=""]');
+        if (firstInvalid) firstInvalid.focus();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
